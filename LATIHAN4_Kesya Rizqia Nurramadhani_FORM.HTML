@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Anggota HIMATIK</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 40px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0px 4px 20px rgba(0,0,0,0.1); width: 650px; margin: auto; border-top: 10px solid #1a4d8f; }
+        .header-box { text-align: center; margin-bottom: 25px; }
+        .logo-img { width: 120px; height: auto; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 10px; vertical-align: middle; font-size: 14px; }
+        input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { background-color: #1a4d8f; color: white; padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-reset { background-color: #dc3545; color: white; padding: 10px 25px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        canvas { border: 2px dashed #bbb; background: #fafafa; margin-top: 5px; border-radius: 5px; }
+        .svg-decor { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <img src="download.png" alt="Logo HIMATIK" class="logo-img">
+        
+        <h2>FORM PENDAFTARAN ANGGOTA</h2>
+        <h4 style="color: #555;">Himpunan Mahasiswa TIK (HIMATIK)</h4>
+        <hr>
+    </div>
+
+    <form action="#" method="post">
+        <table>
+            <tr>
+                <td width="30%"><label>Nama Lengkap</label></td>
+                <td width="5%">:</td>
+                <td><input type="text" name="nama" placeholder="Masukkan nama sesuai KTM" required></td>
+            </tr>
+            <tr>
+                <td><label>NIM</label></td>
+                <td>:</td>
+                <td><input type="number" name="nim" placeholder="Contoh: 20241010" required></td>
+            </tr>
+            <tr>
+                <td><label>Jenis Kelamin</label></td>
+                <td>:</td>
+                <td>
+                    <input type="radio" name="jk" value="L" id="l"> <label for="l">Laki-laki</label>
+                    <input type="radio" name="jk" value="P" id="p"> <label for="p">Perempuan</label>
+                </td>
+            </tr>
+            <tr>
+                <td><label>Program Studi</label></td>
+                <td>:</td>
+                <td>
+                    <select name="prodi">
+                        <option value="">-- Pilih Program Studi --</option>
+                        <option value="Informatika">Teknik Informatika</option>
+                        <option value="Sistem Informasi">Teknik Multimedia Digital</option>
+                        <option value="Elektro">Teknik Multimedia Jaringan</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><label>Minat Divisi</label></td>
+                <td>:</td>
+                <td>
+                    <input type="checkbox" name="div1"> Web Dev <br>
+                    <input type="checkbox" name="div2"> Cyber Security <br>
+                    <input type="checkbox" name="div3"> UI/UX Design
+                </td>
+            </tr>
+            <tr>
+                <td><label>Motivasi</label></td>
+                <td>:</td>
+                <td><textarea name="pesan" rows="3" placeholder="Apa alasan Anda bergabung?"></textarea></td>
+            </tr>
+            <tr>
+                <td><label>Tanda Tangan (Canvas)</label></td>
+                <td>:</td>
+                <td>
+                    <canvas id="canvasTTD" width="300" height="100"></canvas>
+                    <br><small style="color: grey;">*Gunakan mouse/jari untuk simulasi tanda tangan</small>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" align="center" style="padding-top: 20px;">
+                    <button type="submit" class="btn-submit">KIRIM FORMULIR</button>
+                    <button type="reset" class="btn-reset">RESET</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="header-box svg-decor">
+        <svg width="200" height="40">
+            <rect width="200" height="10" rx="5" fill="#1a4d8f" />
+            <text x="50" y="30" font-family="Arial" font-size="12" fill="#1a4d8f">HIMATIK Jaya &copy; 2026</text>
+        </svg>
+    </div>
+</div>
+
+<script>
+    // Skrip sederhana agar Canvas bisa dicorat-coret (simulasi tanda tangan)
+    const canvas = document.getElementById('canvasTTD');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    canvas.addEventListener('mousedown', () => drawing = true);
+    canvas.addEventListener('mouseup', () => { drawing = false; ctx.beginPath(); });
+    canvas.addEventListener('mousemove', draw);
+
+    function draw(event) {
+        if (!drawing) return;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#000';
+
+        const rect = canvas.getBoundingClientRect();
+        ctx.lineTo(event.clientX - rect.left, event.clientY - rect.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(event.clientX - rect.left, event.clientY - rect.top);
+    }
+</script>
+
+</body>
+</html>
